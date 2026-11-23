@@ -1,7 +1,8 @@
 // trace, debug, info, warn, error, and fatal write one line. Each takes
-// the file, the row, and the text. Import emit to build fields. Import
-// sanitize for redaction on its own. `goose tests/self_check.goose` checks
-// the line.
+// the file, the row, and the text. Goose v2026.4 has no src_file() or
+// src_line(). A compiler that has them takes those calls in these
+// arguments. Import emit to build fields. Import sanitize for redaction
+// on its own. `goose tests/self_check.goose` checks the line.
 
 import emit;
 import levels;
