@@ -1,8 +1,8 @@
 // trace, debug, info, warn, error, and fatal write one line. Each takes
-// the file, the row, and the text. Goose v2026.4 has no src_file() or
-// src_line(). A compiler that has them takes those calls in these
-// arguments. Import emit to build fields. Import sanitize for redaction
-// on its own. `goose tests/self_check.goose` checks the line.
+// the text. The file and the row default to src_file() and src_line() of
+// the call that leaves them out. Import emit to build fields. Import
+// sanitize for redaction on its own. `goose tests/self_check.goose`
+// checks the line.
 
 import emit;
 import levels;
@@ -10,12 +10,12 @@ import sanitize;
 
 namespace logger;
 
-fn trace(file: u8[:], row: i64, text: u8[:]) { emit::write(levels::Level.Trace, file, row, text); }
-fn debug(file: u8[:], row: i64, text: u8[:]) { emit::write(levels::Level.Debug, file, row, text); }
-fn info(file: u8[:], row: i64, text: u8[:]) { emit::write(levels::Level.Info, file, row, text); }
-fn warn(file: u8[:], row: i64, text: u8[:]) { emit::write(levels::Level.Warn, file, row, text); }
-fn error(file: u8[:], row: i64, text: u8[:]) { emit::write(levels::Level.Error, file, row, text); }
-fn fatal(file: u8[:], row: i64, text: u8[:]) { emit::write(levels::Level.Fatal, file, row, text); }
+fn trace(text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) { emit::write(levels::Level.Trace, text, file, row); }
+fn debug(text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) { emit::write(levels::Level.Debug, text, file, row); }
+fn info(text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) { emit::write(levels::Level.Info, text, file, row); }
+fn warn(text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) { emit::write(levels::Level.Warn, text, file, row); }
+fn error(text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) { emit::write(levels::Level.Error, text, file, row); }
+fn fatal(text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) { emit::write(levels::Level.Fatal, text, file, row); }
 
 fn ::main() {
     print("goose tests/self_check.goose");

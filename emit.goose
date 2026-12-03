@@ -8,7 +8,9 @@ import sanitize;
 
 namespace emit;
 
-extern fn getpid() -> i32;
+extern "c" {
+    fn getpid() -> i32;
+}
 
 fn hex_digit(v: u64) -> u8 {
     let n = v & 0x0f;
@@ -96,7 +98,7 @@ fn stamp(out: u8[>..]&, ns: i64) {
     out.append(" UTC");
 }
 
-fn record(out: u8[>..]&, ns: i64, level: levels::Level, file: u8[:], row: i64, text: u8[:]) {
+fn record(out: u8[>..]&, ns: i64, level: levels::Level, text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) {
     let clean = sanitize::text(text);
     out.push('[');
     stamp(out, ns);
@@ -111,9 +113,9 @@ fn record(out: u8[>..]&, ns: i64, level: levels::Level, file: u8[:], row: i64, t
     out.push(']');
 }
 
-fn write(level: levels::Level, file: u8[:], row: i64, text: u8[:]) {
+fn write(level: levels::Level, text: u8[:], file: u8[:] = src_file(), row: i64 = src_line()) {
     var line: u8[>..] = [];
-    record(line, time_ns(), level, file, row, text);
+    record(line, time_ns(), level, text, file, row);
     write_stdout(line);
     write_stdout("\n");
 }

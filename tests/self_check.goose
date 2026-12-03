@@ -139,8 +139,16 @@ fn self_check() -> bool {
     emit::stamp(stamped, 1700000000123456789);
     if stamped != "2023-11-14 22:13:20.123456789 UTC" { return false; }
     var rec: u8[>..] = [];
-    emit::record(rec, 1700000000123456789, levels::Level.Info, "order.goose", 40, order);
+    emit::record(rec, 1700000000123456789, levels::Level.Info, order, "order.goose", 40);
     if rec != "[2023-11-14 22:13:20.123456789 UTC] [INFO] [order.goose:40] [tag=ORDER_SENT brain=glm symbol=BTC packet_id=p1 cloid=abc]" { return false; }
+    let here = src_line();
+    var located: u8[>..] = [];
+    emit::record(located, 1700000000123456789, levels::Level.Info, "ping");
+    var needle: u8[>..] = [];
+    format(needle, "[self_check.goose:");
+    format(needle, here + 2);
+    format(needle, "] [ping]");
+    if !has(located, needle) { return false; }
 
     let err = "https://api.telegram.org/bot123456:ABCDEF/sendMessage: connection failed";
     let hook = "https://discord.com/api/webhooks/123456789/SECRET-TOKEN";

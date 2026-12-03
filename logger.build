@@ -1,0 +1,3 @@
+// goose run links the C99 math functions. getpid is in libc, and libc.so
+// on Linux is a linker script, so the name c opens the soname.
+dylibs_linux = ["c=libc.so.6"];

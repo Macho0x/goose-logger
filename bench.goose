@@ -79,7 +79,7 @@ fn san_long() -> u64 {
 
 fn rec_row() -> u64 {
     var out: u8[>..] = [];
-    emit::record(out, 1700000000000000000, levels::Level.Info, "fill.goose", 8, short);
+    emit::record(out, 1700000000000000000, levels::Level.Info, short, "fill.goose", 8);
     if out.len == 0 { return 0; }
     return mark(out[0], true);
 }
@@ -98,7 +98,7 @@ fn ready() -> bool {
     let red = sanitize::text(hit);
     if !has(red, "bot***") { return false; }
     var out: u8[>..] = [];
-    emit::record(out, 0, levels::Level.Info, "fill.goose", 8, short);
+    emit::record(out, 0, levels::Level.Info, short, "fill.goose", 8);
     return has(out, "INFO") && has(out, "filled 1.5");
 }
 
