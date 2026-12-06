@@ -23,6 +23,8 @@ There is no `tracing` subscriber and no panic hook. `emit::filter_spec` still pi
 
 The printed line is `[YYYY-MM-DD HH:MM:SS.nnnnnnnnn UTC] [LEVEL] [file:row] [text]`. The clock is Unix time, so the stamp is UTC. `file` and `row` default to `src_file()` and `src_line()` of the call that leaves them out. The old `version=` and `run_id=` prefix is not inserted. A caller that wants a run id puts it in the text.
 
+The six level functions also take a tag and one to four key/value pairs. More than four pairs stay on `emit::begin` and `emit::field`.
+
 The six levels are one enum. A caller cannot pass a string that is not a level. `0.1` never shipped.
 
 `Value::Dict`, `Value::Arr`, `Value::Float`, and `Value::Rat` are text before they reach `emit::field`. A decimal uses `decimal::text`. A float that Rust would print without a dot keeps the trailing `.` the caller added. Nested pairs are separate `emit::field` calls.

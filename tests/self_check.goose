@@ -135,6 +135,15 @@ fn self_check() -> bool {
     if !(tag_at >= 0 && tag_at < brain_at) { return false; }
     if !(brain_at < sym_at && sym_at < pkt_at && pkt_at < cloid_at) { return false; }
 
+    if logger::body("ORDER_SENT", "brain", "glm", "symbol", "BTC", "packet_id", "p1", "cloid", "abc") != "tag=ORDER_SENT brain=glm symbol=BTC packet_id=p1 cloid=abc" { return false; }
+    if logger::body("ORDER_SENT", "brain", "glm", "symbol", "BTC") != "tag=ORDER_SENT brain=glm symbol=BTC" { return false; }
+    if logger::body("ORDER_SENT", "brain", "glm", "symbol", "BTC", "packet_id", "p1") != "tag=ORDER_SENT brain=glm symbol=BTC packet_id=p1" { return false; }
+    if logger::body("FILL", "symbol", "BTC") != "tag=FILL symbol=BTC" { return false; }
+    if logger::body("FILL", "note", "a b") != "tag=FILL note=\"a b\"" { return false; }
+    if logger::body("FILL", "token", "abc") != "tag=FILL token=***" { return false; }
+    if logger::body("FILL", "note", "") != "tag=FILL note=\"\"" { return false; }
+    if logger::body("FILL", "run_id", "abc") != "tag=FILL" { return false; }
+
     var stamped: u8[>..] = [];
     emit::stamp(stamped, 1700000000123456789);
     if stamped != "2023-11-14 22:13:20.123456789 UTC" { return false; }

@@ -6,7 +6,7 @@
 
 <p align="center">
   Process log lines for <a href="https://github.com/aardappel/goose">Goose</a><br>
-  <strong>0.4.0</strong> · <a href="LICENSE">Apache-2.0</a>
+  <strong>0.4.1</strong> · <a href="LICENSE">Apache-2.0</a>
 </p>
 
 One line per event:
@@ -37,23 +37,23 @@ fn fill() {
 logger::info("filled", "fill.goose", 8);
 ```
 
+An `i64` after two strings is the row. A numeric field is the digits in a `u8[:]`.
+
 A field line names its own values:
 
 ```goose
-import logger.emit;
-import logger.levels;
+import logger;
 
 fn fill(symbol: u8[:]) {
-    var body: u8[>..] = [];
-    emit::begin(body, "FILL");
-    emit::field(body, "symbol", symbol);
-    emit::write(levels::Level.Info, body);
+    logger::info("FILL", "symbol", symbol);
 }
 ```
 
 ```text
-[2023-11-14 22:13:20.123456789 UTC] [INFO] [fill.goose:8] [tag=FILL symbol=BTC]
+[2023-11-14 22:13:20.123456789 UTC] [INFO] [fill.goose:4] [tag=FILL symbol=BTC]
 ```
+
+The same six functions take a tag and one to four key/value pairs. The file and the row still follow. More than four pairs stay on `emit::begin` and `emit::field`. A buffer the caller builds uses those two calls too.
 
 `emit::record` fills a buffer you own when the line goes somewhere else. It takes the text, then the file and the row, with the same defaults. Call `levels::enabled` first when a floor should drop the line. `import logger.levels` loads the six names. `import logger.sanitize` loads the redaction on its own.
 
